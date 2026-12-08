@@ -10,6 +10,7 @@ integer-lab/
 ├── README.md
 ├── assets/
 │   ├── app.js
+│   ├── cidade-inteiros.webp
 │   ├── icon.svg
 │   └── styles.css
 └── fonts/
@@ -53,7 +54,8 @@ Depois, ative **Settings → Pages → Deploy from a branch → main → /(root)
 ## O que já funciona
 
 - Cidade dos inteiros com cenários de elevador, saldo, montanha e temperatura.
-- Reta numérica que responde a arraste, toque, teclado e botões de salto.
+- Módulo 2 com reta numérica responsiva, arraste, teclado, saltos e operação animada passo a passo, com velocidade, avanço, retorno e reinício.
+- Ilustração original e divertida da Cidade dos Inteiros, otimizada para carregar no site.
 - Máquina das operações com explicação matemática contextual.
 - Exploração de padrões de multiplicação e conferência da divisão pela multiplicação inversa.
 - Simulador de saldo fictício, arena de desafios e fábrica local de situações-problema.
