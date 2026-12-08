@@ -251,6 +251,64 @@
 
   // Máquina dos sinais: explica os caminhos, em vez de apenas mostrar a regra.
   const fmt = n => Number.isInteger(n) ? (n > 0 ? `+${n}` : String(n)) : (n > 0 ? '+' : '') + Number(n.toFixed(3));
+
+  // Módulo 2: uma operação transforma-se em uma caminhada, passo a passo.
+  let motionStart = -3, motionStep = 0, motionTimer = null;
+  const stopMotion = () => { if (motionTimer) { clearTimeout(motionTimer); motionTimer = null; } };
+  function readMotion() {
+    const startText = $('#motion-start').value, valueText = $('#motion-value').value;
+    const start = Number(startText), magnitude = Number(valueText), operation = $('#motion-operation').value;
+    if (startText === '' || valueText === '' || !Number.isSafeInteger(start) || !Number.isSafeInteger(magnitude) || start < -10 || start > 10 || magnitude < 0 || magnitude > 20) return null;
+    const delta = operation === '+' ? magnitude : -magnitude, result = start + delta;
+    if (!Number.isSafeInteger(result) || result < -10 || result > 10) return { outOfRange: true, start, magnitude, operation, delta, result };
+    return { start, magnitude, operation, delta, result, steps: Math.abs(delta), direction: Math.sign(delta) };
+  }
+  function updateMotion() {
+    stopMotion();
+    const motion = readMotion(), back = $('#motion-back'), forward = $('#motion-forward'), play = $('#motion-play');
+    if (!motion || motion.outOfRange) {
+      $('#motion-equation').textContent = '—'; $('#motion-result').textContent = '—';
+      $('#motion-feedback').textContent = motion?.outOfRange ? 'O ponto de chegada precisa ficar entre −10 e +10 para caber nesta reta. Ajuste a partida ou o movimento.' : 'Use inteiros válidos: partida entre −10 e +10 e movimento entre 0 e 20.';
+      back.disabled = forward.disabled = play.disabled = true; return;
+    }
+    motionStart = motion.start; motionStep = 0;
+    const expr = motion.operation === '+' ? `${fmt(motion.start)} + (${fmt(motion.magnitude)})` : `${fmt(motion.start)} − (${fmt(motion.magnitude)})`;
+    $('#motion-equation').textContent = expr; $('#motion-result').textContent = fmt(motion.result);
+    $('#motion-progress-fill').style.width = '0%'; $('.motion-progress').setAttribute('aria-valuemax', String(motion.steps)); $('.motion-progress').setAttribute('aria-valuenow', '0');
+    position = motion.start; lastMove = 0; renderPosition();
+    const travel = motion.steps === 0 ? 'não se desloca' : `caminha ${motion.steps} ${motion.steps === 1 ? 'unidade' : 'unidades'} para a ${motion.direction > 0 ? 'direita' : 'esquerda'}`;
+    $('#motion-feedback').textContent = `O explorador começa em ${fmt(motion.start)}. ${motion.operation === '-' ? `Subtrair ${fmt(motion.magnitude)} é somar ${fmt(motion.delta)}: ` : `Somar ${fmt(motion.magnitude)}: `}${travel}. Chega a ${fmt(motion.result)}.`;
+    back.disabled = true; forward.disabled = motion.steps === 0; play.disabled = motion.steps === 0;
+  }
+  function moveMotionTo(step) {
+    stopMotion(); const motion = readMotion(); if (!motion || motion.outOfRange) return;
+    motionStep = clamp(step, 0, motion.steps);
+    const current = motionStart + motion.direction * motionStep;
+    position = current; lastMove = current - motionStart; renderPosition();
+    $('#motion-progress-fill').style.width = `${motion.steps ? motionStep / motion.steps * 100 : 100}%`;
+    $('.motion-progress').setAttribute('aria-valuenow', String(motionStep));
+    $('#motion-feedback').textContent = motionStep === motion.steps ? `Percurso concluído: ${fmt(motion.start)} ${motion.operation === '+' ? '+' : '−'} ${fmt(motion.magnitude)} = ${fmt(motion.result)}. O explorador chegou ao destino.` : motionStep === 0 ? `Pronto para começar em ${fmt(motion.start)}; destino ${fmt(motion.result)}.` : `Etapa ${motionStep} de ${motion.steps}: o explorador está em ${fmt(current)}.`;
+    $('#motion-back').disabled = motionStep === 0; $('#motion-forward').disabled = motionStep >= motion.steps;
+    if (motionStep === motion.steps && motion.steps > 0 && !progress.done.module2) { progress.done.module2 = true; award(15, null, '+15 XP — percurso numérico concluído!'); }
+  }
+  ['#motion-start', '#motion-value', '#motion-operation'].forEach(selector => $(selector).addEventListener('input', updateMotion));
+  $('#motion-back').addEventListener('click', () => moveMotionTo(motionStep - 1));
+  $('#motion-forward').addEventListener('click', () => moveMotionTo(motionStep + 1));
+  $('#motion-reset').addEventListener('click', () => { updateMotion(); $('#motion-feedback').textContent = `Percurso reiniciado. O explorador voltou à partida ${fmt(motionStart)}.`; });
+  $('#motion-speed').addEventListener('input', () => { $('#motion-speed-label').textContent = `${$('#motion-speed').value}×`; });
+  $('#motion-play').addEventListener('click', () => {
+    const motion = readMotion(); if (!motion || motion.outOfRange || !motion.steps) { updateMotion(); return; }
+    if (motionStep >= motion.steps) moveMotionTo(0);
+    const tick = () => {
+      if (motionStep >= motion.steps) { stopMotion(); return; }
+      moveMotionTo(motionStep + 1);
+      if (motionStep < motion.steps) { const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; motionTimer = setTimeout(tick, reduced ? 120 : Math.max(100, 700 / Number($('#motion-speed').value))); }
+      else stopMotion();
+    };
+    motionTimer = setTimeout(tick, 80);
+  });
+  updateMotion();
+
   function explainOperation(a, b, op, result) {
     if (!Number.isFinite(result)) return { title: 'Não existe divisão por zero.', copy: 'Nenhum número multiplicado por zero produz um dividendo diferente de zero. Por isso, dividir por zero não é definido.' };
     if (op === '+') return { title: 'Dois deslocamentos se combinam.', copy: `Comece em ${fmt(a)} na reta. Somar ${fmt(b)} significa mover ${Math.abs(b)} unidade${Math.abs(b) === 1 ? '' : 's'} ${b < 0 ? 'à esquerda' : 'à direita'}. O ponto de chegada é ${fmt(result)}.` };
