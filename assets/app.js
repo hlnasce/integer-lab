@@ -163,6 +163,92 @@
   line.addEventListener('pointerup', () => { dragging = false; });
   line.addEventListener('pointercancel', () => { dragging = false; });
 
+  // Módulo 1: contextos de variação, opostos, módulo, comparação e distância.
+  const contexts = {
+    temperature: { prompt: 'A temperatura está em −4 °C. Ela aumenta 9 °C. Qual será a nova temperatura?', start: -4, change: 9, unit: '°C', describe: value => `A temperatura final é ${fmt(value)} °C. Um resultado negativo indica abaixo de zero; um positivo, acima de zero.` },
+    altitude: { prompt: 'Uma exploradora está a −12 m (profundidade). Ela sobe 7 m. Qual é sua posição final em relação ao nível do mar?', start: -12, change: 7, unit: 'm', describe: value => value < 0 ? `A posição final é ${fmt(value)} m: ${Math.abs(value)} m abaixo do nível do mar.` : value > 0 ? `A posição final é ${fmt(value)} m: ${value} m acima do nível do mar.` : 'Ela chegou exatamente ao nível do mar: posição zero.' },
+    balance: { prompt: 'Uma conta tem saldo de −18 créditos (dívida). Um depósito acrescenta 30 créditos. Qual é o novo saldo?', start: -18, change: 30, unit: 'créditos', describe: value => value < 0 ? `Ainda há uma dívida de ${Math.abs(value)} créditos.` : value > 0 ? `A dívida foi compensada e restam ${value} créditos disponíveis.` : 'O depósito compensou exatamente a dívida: saldo zero.' },
+    building: { prompt: 'O elevador está no 3º andar. Desce 5 andares, passando pelo térreo. Em qual nível ele para?', start: 3, change: -5, unit: 'º andar', describe: value => value < 0 ? `O elevador para no nível ${fmt(value)}: ${Math.abs(value)} andar(es) abaixo do térreo.` : value > 0 ? `O elevador para no ${value}º andar, acima do térreo.` : 'O elevador para no térreo, representado pelo zero.' },
+    score: { prompt: 'Uma equipe tem 8 pontos e perde 12 pontos por uma penalidade. Qual é a variação do placar?', start: 8, change: -12, unit: 'pontos', describe: value => value < 0 ? `O placar final é ${fmt(value)}: a equipe está ${Math.abs(value)} ponto(s) abaixo de zero.` : `O placar final é ${fmt(value)} ponto(s).` },
+    level: { prompt: 'Um personagem está no nível −2 de uma caverna. Ele sobe 5 níveis. Onde termina?', start: -2, change: 5, unit: 'níveis', describe: value => value < 0 ? `O personagem termina no nível ${fmt(value)}, ainda abaixo do nível de entrada.` : value > 0 ? `O personagem termina no nível +${value}, acima do nível de entrada.` : 'O personagem retorna ao nível de entrada: zero.' }
+  };
+  let activeContext = 'temperature';
+  function setContext(key) {
+    activeContext = key;
+    const context = contexts[key];
+    $('#context-prompt').textContent = context.prompt;
+    $('#context-start').value = context.start;
+    $('#context-change').value = context.change;
+    $('#context-unit').textContent = context.unit;
+    $('#context-equation').textContent = `${fmt(context.start)} + (${fmt(context.change)})`;
+    $('#context-result').textContent = '?';
+    $('#context-explanation').textContent = 'Imagine o deslocamento: uma variação positiva move para a direita; uma negativa, para a esquerda.';
+    $('#context-marker').style.left = '50%';
+    $$('.context-choice').forEach(button => {
+      const selected = button.dataset.context === key;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+  $$('.context-choice').forEach(button => button.addEventListener('click', () => setContext(button.dataset.context)));
+  $('#context-run').addEventListener('click', () => {
+    const startInput = $('#context-start').value, changeInput = $('#context-change').value;
+    const start = Number(startInput), change = Number(changeInput);
+    if (startInput === '' || changeInput === '' || !Number.isSafeInteger(start) || !Number.isSafeInteger(change)) {
+      $('#context-result').textContent = '—';
+      $('#context-explanation').textContent = 'Preencha os dois campos com números inteiros válidos.';
+      return;
+    }
+    const result = start + change;
+    if (!Number.isSafeInteger(result)) {
+      $('#context-result').textContent = '—';
+      $('#context-explanation').textContent = 'Esse resultado é grande demais para esta simulação. Experimente valores menores.';
+      return;
+    }
+    $('#context-equation').textContent = `${fmt(start)} + (${fmt(change)})`;
+    $('#context-result').textContent = fmt(result);
+    $('#context-unit').textContent = contexts[activeContext].unit;
+    $('#context-explanation').textContent = `${contexts[activeContext].describe(result)} A operação é ${fmt(start)} + (${fmt(change)}) = ${fmt(result)}.`;
+    $('#context-marker').style.left = `${clamp(((result + 20) / 40) * 100, 2, 98)}%`;
+    $('#context-marker').classList.remove('arrive');
+    void $('#context-marker').offsetWidth;
+    $('#context-marker').classList.add('arrive');
+    if (!progress.done.moduleContext) { progress.done.moduleContext = true; award(10, null); }
+  });
+  $('#context-start').addEventListener('keydown', event => { if (event.key === 'Enter') $('#context-run').click(); });
+  $('#context-change').addEventListener('keydown', event => { if (event.key === 'Enter') $('#context-run').click(); });
+
+  function compareIntegers() {
+    const xInput = $('#meaning-x').value, yInput = $('#meaning-y').value;
+    const x = Number(xInput), y = Number(yInput);
+    if (xInput === '' || yInput === '' || !Number.isSafeInteger(x) || !Number.isSafeInteger(y)) {
+      $('#opposite-result').textContent = '—'; $('#absolute-result').textContent = '—';
+      $('#compare-result').textContent = '—'; $('#distance-result').textContent = '—';
+      $('#opposite-proof').textContent = 'Use dois números inteiros válidos.';
+      return;
+    }
+    const distance = Math.abs(x - y);
+    if (!Number.isSafeInteger(distance)) {
+      $('#distance-result').textContent = '—'; $('#distance-proof').textContent = 'A distância é grande demais para representar nesta simulação.';
+      return;
+    }
+    const opposite = -x;
+    $('#opposite-result').textContent = fmt(opposite);
+    $('#opposite-proof').textContent = `${fmt(x)} + (${fmt(opposite)}) = 0`;
+    $('#absolute-result').textContent = String(Math.abs(x));
+    $('#absolute-proof').textContent = `|${fmt(x)}| = ${Math.abs(x)} unidade${Math.abs(x) === 1 ? '' : 's'} até o zero`;
+    const relation = x < y ? '<' : x > y ? '>' : '=';
+    $('#compare-result').textContent = `${fmt(x)} ${relation} ${fmt(y)}`;
+    $('#compare-proof').textContent = x === y ? 'Os dois números ocupam a mesma posição na reta.' : `Na reta, ${fmt(x)} está ${x < y ? 'à esquerda de' : 'à direita de'} ${fmt(y)}.`;
+    $('#distance-result').textContent = String(distance);
+    $('#distance-proof').textContent = `|${fmt(x)} − (${fmt(y)})| = ${distance} unidade${distance === 1 ? '' : 's'}`;
+    if (!progress.done.moduleCompare) { progress.done.moduleCompare = true; award(10, null); }
+  }
+  $('#meaning-run').addEventListener('click', compareIntegers);
+  $('#meaning-x').addEventListener('keydown', event => { if (event.key === 'Enter') compareIntegers(); });
+  $('#meaning-y').addEventListener('keydown', event => { if (event.key === 'Enter') compareIntegers(); });
+  $$('.nav-link[href="#modulo1"]').forEach(link => link.addEventListener('click', () => setTimeout(() => { $('#modulo1').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 0)));
+
   // Máquina dos sinais: explica os caminhos, em vez de apenas mostrar a regra.
   const fmt = n => Number.isInteger(n) ? (n > 0 ? `+${n}` : String(n)) : (n > 0 ? '+' : '') + Number(n.toFixed(3));
   function explainOperation(a, b, op, result) {

@@ -21,6 +21,7 @@
       <div class="sidebar-label">EXPLORAR</div>
       <nav class="main-nav">
         <a class="nav-link is-active" href="#inicio"><span class="nav-icon">⌂</span><span>Visão geral</span></a>
+        <a class="nav-link" href="#modulo1"><span class="nav-icon">①</span><span>Módulo 1 · Descoberta</span></a>
         <a class="nav-link" href="#mundo"><span class="nav-icon">◉</span><span>Mundo dos inteiros</span></a>
         <a class="nav-link" href="#reta"><span class="nav-icon">↔</span><span>Reta numérica</span></a>
         <a class="nav-link" href="#maquina"><span class="nav-icon">⌘</span><span>Máquina dos sinais</span></a>
@@ -65,6 +66,47 @@
       <section class="journey-strip" aria-label="Etapas da aprendizagem">
         <div class="journey-intro"><span class="section-kicker">A SUA JORNADA</span><strong>Da curiosidade ao domínio.</strong></div>
         <div class="journey-steps"><span class="journey-step current"><i>01</i> Experimentar</span><b>→</b><span class="journey-step"><i>02</i> Descobrir</span><b>→</b><span class="journey-step"><i>03</i> Compreender</span><b>→</b><span class="journey-step"><i>04</i> Praticar</span><b>→</b><span class="journey-step"><i>05</i> Aplicar</span><b>→</b><span class="journey-step"><i>06</i> Dominar</span></div>
+      </section>
+
+      <section id="modulo1" class="section-block module-one" aria-labelledby="module-one-title">
+        <div class="section-heading module-heading"><div><div class="section-kicker"><span>MÓDULO 01</span> PRIMEIROS MAPAS DO UNIVERSO</div><h2 id="module-one-title">Descobrir é dar sentido aos <em>inteiros.</em></h2><p>Experimente situações, encontre os opostos e perceba como posição, ordem e distância se conectam.</p></div><span class="module-chip"><i></i> 8 IDEIAS · 2 EXPERIMENTOS</span></div>
+        <div class="integer-map panel">
+          <div class="integer-map-copy"><span class="control-label">O CONJUNTO DOS NÚMEROS INTEIROS</span><h3>Os números também vivem <em>abaixo do zero.</em></h3><p>Inteiros são os números negativos, o zero e os positivos, sem partes decimais. Eles descrevem posições, temperaturas, créditos, dívidas e muitas outras mudanças.</p><div class="integer-symbol-line"><span class="math-symbol">ℤ</span><span>=</span><span class="integer-set">… −3, −2, −1, 0, 1, 2, 3 …</span></div></div>
+          <div class="set-relationship"><div class="set-label"><span>ℕ₀</span><strong>NATURAIS</strong><small>0, 1, 2, 3, …</small></div><span class="subset-arrow">⊂</span><div class="set-label integer-set-label"><span>ℤ</span><strong>INTEIROS</strong><small>… −2, −1, 0, 1, 2, …</small></div><p>Neste laboratório, ℕ₀ inclui o zero. Alguns materiais usam ℕ para esse mesmo conjunto; a convenção pode variar.</p></div>
+          <div class="sign-spectrum" aria-label="Classificação dos números inteiros"><div class="sign-cell negative-cell"><span>−</span><strong>NEGATIVOS</strong><small>menores que zero</small></div><div class="sign-cell zero-cell"><span>0</span><strong>ZERO</strong><small>nem positivo nem negativo</small></div><div class="sign-cell positive-cell"><span>+</span><strong>POSITIVOS</strong><small>maiores que zero</small></div></div>
+        </div>
+        <div class="module-experiments">
+          <article class="context-lab panel" aria-labelledby="context-lab-title">
+            <div class="module-panel-heading"><div><span class="control-label">EXPERIMENTO A · INTEIROS EM CONTEXTO</span><h3 id="context-lab-title">Mude a situação. <em>Veja o que muda.</em></h3></div><span class="experiment-index">01 / 02</span></div>
+            <p class="module-lead" id="context-prompt">A temperatura está em −4 °C. Ela aumenta 9 °C. Qual será a nova temperatura?</p>
+            <div class="context-picker" role="group" aria-label="Escolha um contexto para explorar">
+              <button type="button" class="context-choice active" data-context="temperature" aria-pressed="true"><span>☼</span> Temperatura</button>
+              <button type="button" class="context-choice" data-context="altitude" aria-pressed="false"><span>△</span> Altitude</button>
+              <button type="button" class="context-choice" data-context="balance" aria-pressed="false"><span>▤</span> Saldo</button>
+              <button type="button" class="context-choice" data-context="building" aria-pressed="false"><span>↕</span> Andares</button>
+              <button type="button" class="context-choice" data-context="score" aria-pressed="false"><span>✦</span> Pontuação</button>
+              <button type="button" class="context-choice" data-context="level" aria-pressed="false"><span>⌁</span> Nível</button>
+            </div>
+            <div class="context-movement">
+              <div class="context-fields"><label for="context-start">VALOR INICIAL<input id="context-start" type="number" value="-4" inputmode="numeric"></label><span class="context-operation">+</span><label for="context-change">VARIAÇÃO<input id="context-change" type="number" value="9" inputmode="numeric"></label><button id="context-run" type="button" class="button button-small">Simular <span>↗</span></button></div>
+              <div class="context-equation-display" aria-live="polite"><span id="context-equation">−4 + (+9)</span><span>=</span><strong id="context-result">?</strong><small id="context-unit">°C</small></div>
+              <div class="context-track" aria-label="Visualização da posição final em uma escala de menos vinte a mais vinte"><span class="context-track-left">−20</span><div class="context-track-line"><i></i><b id="context-marker"></b></div><span class="context-track-right">+20</span></div>
+              <p id="context-explanation" class="context-explanation" aria-live="polite">Na reta, números à direita são maiores. Cruzar o zero não apaga o frio anterior: a nova posição é +5 °C.</p>
+            </div>
+          </article>
+          <article class="meaning-lab panel" aria-labelledby="meaning-lab-title">
+            <div class="module-panel-heading"><div><span class="control-label">EXPERIMENTO B · OPOSTOS, MÓDULO E DISTÂNCIA</span><h3 id="meaning-lab-title">O espelho dos <em>números.</em></h3></div><span class="experiment-index">02 / 02</span></div>
+            <p class="module-lead">Escolha dois inteiros. O espelho revela simetria, valor absoluto e distância na reta.</p>
+            <div class="meaning-inputs"><label for="meaning-x">NÚMERO A<input id="meaning-x" type="number" value="-7" inputmode="numeric"></label><label for="meaning-y">NÚMERO B<input id="meaning-y" type="number" value="4" inputmode="numeric"></label><button id="meaning-run" type="button" class="button button-small">Revelar <span>↗</span></button></div>
+            <div class="meaning-results" aria-live="polite">
+              <div><span>OPOSTO DE A</span><strong id="opposite-result">+7</strong><small id="opposite-proof">−7 + (+7) = 0</small></div>
+              <div><span>MÓDULO DE A</span><strong id="absolute-result">7</strong><small id="absolute-proof">|−7| = 7 unidades até o zero</small></div>
+              <div><span>COMPARAÇÃO</span><strong id="compare-result">−7 &lt; +4</strong><small id="compare-proof">Na reta, −7 está à esquerda de +4.</small></div>
+              <div><span>DISTÂNCIA A–B</span><strong id="distance-result">11</strong><small id="distance-proof">|−7 − (+4)| = 11 unidades</small></div>
+            </div>
+            <p class="meaning-note"><span>IDEIA-CHAVE</span> O módulo mede distância: nunca é negativo. O zero é seu próprio oposto.</p>
+          </article>
+        </div>
       </section>
 
       <section id="mundo" class="section-block city-section" aria-labelledby="city-title">

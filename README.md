@@ -23,6 +23,7 @@ integer-lab/
 2. No VS Code, escolha **Arquivo → Abrir Pasta…** e selecione a pasta `integer-lab`.
 3. Abra `index.html` para conferir a página. Para visualizar enquanto edita, instale a extensão **Live Server**, clique com o botão direito em `index.html` e escolha **Open with Live Server**.
 4. Edite `index.html` (conteúdo), `assets/styles.css` (aparência) ou `assets/app.js` (comportamentos). Mantenha a pasta `assets` e `fonts` junto de `index.html`.
+5. Para atualizar um repositório GitHub já publicado, envie a nova versão destes arquivos e confirme a substituição dos arquivos com o mesmo nome. Depois, faça **Commit changes**; o GitHub Pages publica a atualização automaticamente.
 
 ## Publicar com GitHub Pages
 
@@ -56,6 +57,8 @@ Depois, ative **Settings → Pages → Deploy from a branch → main → /(root)
 - Máquina das operações com explicação matemática contextual.
 - Exploração de padrões de multiplicação e conferência da divisão pela multiplicação inversa.
 - Simulador de saldo fictício, arena de desafios e fábrica local de situações-problema.
+- Módulo 1 com conjuntos naturais e inteiros, sinais e zero, opostos, comparação, módulo e distância entre números.
+- Experimentos contextualizados de temperatura, altitude/profundidade, saldo, andares, pontuação e variação de nível.
 - XP e medalhas guardados somente no armazenamento local do navegador.
 - Layout responsivo, navegação por teclado, foco visível, textos alternativos e respeito à preferência por menos animações.
 
